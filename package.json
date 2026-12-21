@@ -1,0 +1,50 @@
+{
+  "name": "@r0computer/verifier",
+  "version": "2.1.0",
+  "description": "Verifies attestation documents from confidential-computing servers (AMD SEV-SNP and Intel TDX), including Sigstore-signed code provenance, in browsers and Node.js. Used by r0.",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./sev": {
+      "types": "./dist/sev.d.ts",
+      "import": "./dist/internal/quote/sev/authenticate.js",
+      "default": "./dist/internal/quote/sev/authenticate.js"
+    }
+  },
+  "license": "Apache-2.0",
+  "files": [
+    "dist"
+  ],
+  "dependencies": {
+    "@r0computer/crypto": "0.3.0",
+    "@r0computer/sigstore": "0.3.1",
+    "@r0computer/tuf": "0.3.0"
+  },
+  "engines": {
+    "node": "^22.23.4 || ^24.22.1 || >=26.12.1"
+  },
+  "keywords": [
+    "attestation",
+    "amd",
+    "sev-snp",
+    "intel",
+    "tdx",
+    "verifier"
+  ],
+  "author": "r0 <dev@r0.computer>",
+  "homepage": "https://r0.computer",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/r0computer/r0-verifier.git"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
